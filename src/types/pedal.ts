@@ -40,7 +40,7 @@ export const NOTE_CC = {
   FREE_DELTA:     13,
   REPEATS:        14,
   STRIDE_RESET:   15,
-  SKIP:           16,
+  PLAYBACK:       16,
   SWING:          17,
 } as const;
 
@@ -83,7 +83,7 @@ export interface NoteSetState {
   freeDelta:    number;  // 0–127
   repeats:      number;  // 0–127
   strideReset:  number;  // 0–3
-  skip:         number;  // 0–127
+  playback:     number;  // 0–127
   swing:        number;  // 0–127
 }
 
@@ -104,7 +104,7 @@ export const DEFAULT_NOTE_SET: NoteSetState = {
   freeDelta:    64,
   repeats:      0,
   strideReset:  0,
-  skip:         0,
+  playback:     0,
   swing:        0,
 };
 
@@ -121,10 +121,10 @@ export interface GlobalState {
 }
 
 export const DEFAULT_GLOBAL: GlobalState = {
-  tempoCoarse:  60,   // ~35 BPM midpoint
+  tempoCoarse:  64,   // ~140 LPM midpoint
   tempoFine:    64,
   tempoScale:   64,
-  recordMode:   RecordMode.FREE,
+  recordMode:   RecordMode.REB,
   feedback:     FeedbackState.OFF,
   isRecording:  false,
   isPlaying:    false,
@@ -132,12 +132,12 @@ export const DEFAULT_GLOBAL: GlobalState = {
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
-/** Convert CC 54 value (0–127) to BPM (11–60) */
+/** Convert CC 54 value (0–127) to Loops/Minute (40–240) */
 export function tempoCoarseToBpm(cc: number): number {
-  return Math.round(11 + (cc / 127) * 49);
+  return Math.round(40 + (cc / 127) * 200);
 }
 
-/** Convert CC 55 fine value (0–127, center=64) to ±10 BPM offset */
+/** Convert CC 55 fine value (0–127, center=64) to ±10 LPM offset */
 export function tempoFineToBpmOffset(cc: number): number {
   return ((cc - 64) / 63) * 10;
 }
@@ -153,7 +153,7 @@ export const NOTE_CC_LABELS: Record<keyof NoteSetState, { label: string; tip: st
   position:     { label: 'Position',       tip: 'Start position of the sample within the recording.' },
   stride:       { label: 'Stride',         tip: 'Rate of position advancement per note repetition (in STRIDE mode).' },
   repeats:      { label: 'Repeats',        tip: 'Number of times the sample repeats per loop cycle.' },
-  skip:         { label: 'Skip',           tip: 'Pattern skip — advances the playback position over many loop cycles, creating long-term drift.' },
+  playback:     { label: 'Playback',        tip: 'Playback rate — controls how often this note fires: every loop, every 2nd, 3rd, or 4th loop.' },
   swing:        { label: 'Swing',          tip: 'Timing offset applied to alternating repeats.' },
   offset:       { label: 'Offset',         tip: 'Playback start offset relative to the BEAT (loop start) marker.' },
   freeDelta:    { label: 'Delta',          tip: 'Spacing between repeats (in FREE mode), or fine tempo adjust (in N1/QUANT mode).' },

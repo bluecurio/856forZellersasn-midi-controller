@@ -1,24 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  /* KKBOX palette */
-  --color-brand-cyan:        #00AEDF;
-  --color-brand-cyan-light:  #33BFE5;
-  --color-brand-lime:        #C5CC13;
-  --color-brand-lime-light:  #D4DA3A;
-  --color-brand-mint:        #2DEBAE;
-  --color-brand-mint-light:  #5DF1C0;
-  --color-brand-orange:      #FBB040;
-  --color-brand-orange-light:#FCC068;
-  --color-brand-pink:        #EE2B74;
-  --color-brand-pink-light:  #F25590;
+  /* New palette — light theme */
+  --color-brand-blue:         #4FACFE;
+  --color-brand-blue-light:   #7DC4FF;
+  --color-brand-rose:         #FA709A;
+  --color-brand-rose-light:   #FB90B0;
+  --color-brand-yellow:       #FEE140;
+  --color-brand-yellow-dark:  #A07800;   /* readable on white bg */
+  --color-brand-mint:         #2DEBAE;   /* PLAY button — unchanged */
+  --color-brand-mint-light:   #5DF1C0;
+  --color-brand-pink:         #EE2B74;   /* REC button — unchanged */
+  --color-brand-pink-light:   #F25590;
 
-  /* Surfaces (pure black foundation) */
-  --color-surface-0: #000000;
-  --color-surface-1: #0a0a0a;
-  --color-surface-2: #141414;
-  --color-surface-3: #1e1e1e;
-  --color-surface-4: #2a2a2a;
+  /* Surfaces (white foundation) */
+  --color-surface-0: #FFFFFF;
+  --color-surface-1: #F5F5F5;
+  --color-surface-2: #EBEBEB;
+  --color-surface-3: #DEDEDE;
+  --color-surface-4: #D0D0D0;
 }
 
 *, *::before, *::after {
@@ -29,8 +29,9 @@ html, body, #root {
   height: 100%;
   margin: 0;
   padding: 0;
-  background: #000000;
-  color: #ffffff;
+  background: #FFFFFF;
+  color: #000000;
+  font-weight: 500;
 }
 
 /* Thin scrollbars */
@@ -39,12 +40,12 @@ html, body, #root {
   height: 4px;
 }
 ::-webkit-scrollbar-track {
-  background: #000000;
+  background: #EBEBEB;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e1e1e;
+  background: #D0D0D0;
   border-radius: 2px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 174, 223, 0.4);
+  background: rgba(79, 172, 254, 0.5);
 }

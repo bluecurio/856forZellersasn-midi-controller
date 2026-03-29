@@ -34,7 +34,7 @@ const NOTE_FIELD_TO_CC: Record<keyof NoteSetState, number> = {
   freeDelta:    NOTE_CC.FREE_DELTA,
   repeats:      NOTE_CC.REPEATS,
   strideReset:  NOTE_CC.STRIDE_RESET,
-  skip:         NOTE_CC.SKIP,
+  playback:     NOTE_CC.PLAYBACK,
   swing:        NOTE_CC.SWING,
 };
 

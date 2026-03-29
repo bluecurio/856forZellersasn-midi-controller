@@ -1,5 +1,5 @@
 import { usePedalStore } from '../store/pedalStore';
-import { GLOBAL_CC, RecordMode, FeedbackState, effectiveBpm } from '../types/pedal';
+import { GLOBAL_CC, RecordMode, FeedbackState, effectiveBpm, DEFAULT_GLOBAL } from '../types/pedal';
 import { CCSliderFull } from './controls/CCSlider';
 import { CCButton } from './controls/CCButton';
 
@@ -37,19 +37,19 @@ export function GlobalPanel() {
   const bpm = effectiveBpm(global.tempoCoarse, global.tempoFine).toFixed(1);
 
   return (
-    <div className="flex flex-col bg-surface-1 border-t-2 border-white/20 min-w-0">
+    <aside className="global-panel flex flex-col bg-surface-1 border-t-2 border-black/15 min-w-0">
       {/* Header */}
-      <div className="flex items-center px-3 py-2 border-b border-white/5">
-        <span className="text-sm font-mono font-bold text-white/80">Global</span>
-        <span className="ml-auto text-xs font-mono text-brand-cyan">{bpm} BPM</span>
-      </div>
+      <header className="global-panel__header flex items-center px-3 py-2 border-b border-black/8">
+        <span className="text-sm font-mono font-bold text-black/85">Global</span>
+        <span className="ml-auto text-xs font-mono text-brand-blue">{bpm} LPM</span>
+      </header>
 
-      <div className="flex flex-col gap-0 overflow-y-auto flex-1">
+      <div className="global-panel__body flex flex-col gap-0 overflow-y-auto flex-1">
         {/* Transport */}
-        <div className="px-3 py-2 border-b border-white/5">
-          <div className="text-[10px] font-mono text-white/20 uppercase tracking-widest mb-2">
+        <section className="param-group px-3 py-2 border-b border-black/8">
+          <h3 className="param-group__title text-[10px] font-mono text-black/45 uppercase tracking-widest mb-2">
             Transport
-          </div>
+          </h3>
           <div className="flex gap-2 flex-wrap">
             <CCButton
               label="● REC"
@@ -66,18 +66,19 @@ export function GlobalPanel() {
               onClick={togglePlay}
             />
           </div>
-        </div>
+        </section>
 
         {/* Tempo */}
-        <div className="px-3 py-2 border-b border-white/5">
-          <div className="text-[10px] font-mono text-white/20 uppercase tracking-widest mb-2">
+        <section className="param-group px-3 py-2 border-b border-black/8">
+          <h3 className="param-group__title text-[10px] font-mono text-black/45 uppercase tracking-widest mb-2">
             Tempo
-          </div>
-          <div className="flex flex-col gap-2">
+          </h3>
+          <div className="param-group__fields flex flex-col gap-2">
             <CCSliderFull
               label="Coarse"
-              tip="Coarse tempo — 0=11 BPM, 127=60 BPM (CC 54)"
+              tip="Coarse tempo — 0=40 LPM, 127=240 LPM (CC 54)"
               value={global.tempoCoarse}
+              defaultValue={DEFAULT_GLOBAL.tempoCoarse}
               mode="percent"
               onChange={(v) => {
                 setGlobalField('tempoCoarse', v);
@@ -86,8 +87,9 @@ export function GlobalPanel() {
             />
             <CCSliderFull
               label="Fine"
-              tip="Fine tempo ±10 BPM offset from coarse (CC 55)"
+              tip="Fine tempo ±10 LPM offset from coarse (CC 55)"
               value={global.tempoFine}
+              defaultValue={DEFAULT_GLOBAL.tempoFine}
               mode="bipolar"
               onChange={(v) => {
                 setGlobalField('tempoFine', v);
@@ -98,6 +100,7 @@ export function GlobalPanel() {
               label="Scale"
               tip="Tempo scaling — like turning the delta knob in N1/QUANT mode (CC 56)"
               value={global.tempoScale}
+              defaultValue={DEFAULT_GLOBAL.tempoScale}
               mode="bipolar"
               onChange={(v) => {
                 setGlobalField('tempoScale', v);
@@ -117,14 +120,14 @@ export function GlobalPanel() {
               />
             </div>
           </div>
-        </div>
+        </section>
 
         {/* Record mode */}
-        <div className="px-3 py-2 border-b border-white/5">
-          <div className="text-[10px] font-mono text-white/20 uppercase tracking-widest mb-2">
+        <section className="param-group px-3 py-2 border-b border-black/8">
+          <h3 className="param-group__title text-[10px] font-mono text-black/45 uppercase tracking-widest mb-2">
             Rec Mode
-          </div>
-          <div className="flex gap-1.5 flex-wrap">
+          </h3>
+          <div className="param-group__fields flex gap-1.5 flex-wrap">
             {([RecordMode.FREE, RecordMode.REB, RecordMode.AREC] as RecordMode[]).map((mode) => (
               <CCButton
                 key={mode}
@@ -135,14 +138,14 @@ export function GlobalPanel() {
               />
             ))}
           </div>
-        </div>
+        </section>
 
         {/* Feedback */}
-        <div className="px-3 py-2 border-b border-white/5">
-          <div className="text-[10px] font-mono text-white/20 uppercase tracking-widest mb-2">
+        <section className="param-group px-3 py-2 border-b border-black/8">
+          <h3 className="param-group__title text-[10px] font-mono text-black/45 uppercase tracking-widest mb-2">
             Feedback (FBK)
-          </div>
-          <div className="flex gap-1.5 flex-wrap">
+          </h3>
+          <div className="param-group__fields flex gap-1.5 flex-wrap">
             {([FeedbackState.OFF, FeedbackState.N1_ONLY, FeedbackState.ALL] as FeedbackState[]).map((fbk) => (
               <CCButton
                 key={fbk}
@@ -153,17 +156,17 @@ export function GlobalPanel() {
               />
             ))}
           </div>
-        </div>
+        </section>
 
         {/* Presets */}
-        <div className="px-3 py-2">
-          <div className="text-[10px] font-mono text-white/20 uppercase tracking-widest mb-2">
+        <section className="param-group px-3 py-2">
+          <h3 className="param-group__title text-[10px] font-mono text-black/45 uppercase tracking-widest mb-2">
             Presets
-          </div>
-          <div className="flex flex-col gap-1.5">
+          </h3>
+          <div className="param-group__fields flex flex-col gap-1.5">
             {([0, 1, 2] as const).map((p) => (
               <div key={p} className="flex items-center gap-2">
-                <span className="text-xs font-mono text-white/30 w-8">PRE{p + 1}</span>
+                <span className="text-xs font-mono text-black/55 w-8">PRE{p + 1}</span>
                 <CCButton
                   label="Store"
                   tip={`Store current parameters to PRE${p + 1} (CC 58, value ${p})`}
@@ -179,8 +182,8 @@ export function GlobalPanel() {
               </div>
             ))}
           </div>
-        </div>
+        </section>
       </div>
-    </div>
+    </aside>
   );
 }

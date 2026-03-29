@@ -33,7 +33,7 @@ export interface LoopRow {
  * - POSITION (CC+9): base start position (0=start, 127=end of loop)
  * - LENGTH (CC+4): fraction of the loop the sample occupies
  * - REPEATS (CC+14): number of additional repeats within the loop (0=once, 127=many)
- * - SKIP (CC+16): per-loop-cycle advance of the base position (0=no skip, 127=max)
+ * - PLAYBACK (CC+16): how often the note fires (0=every loop, 127=every 4th loop)
  * - OFFSET (CC+11): shifts all events relative to beat marker
  * - SWING (CC+17): time offset applied to even-numbered repeats
  * - Pitch slots 1/2/3 cycle through pitchCoarse1/2/3 and pitchFine1/2/3 for each repeat
@@ -41,11 +41,14 @@ export interface LoopRow {
 export function computeLoopRows(ns: NoteSetState, numRows: number): LoopRow[] {
   const rows: LoopRow[] = [];
 
+  // Length at zero means this note set is disabled — show nothing
+  if (ns.length === 0) return Array.from({ length: numRows }, (_, row) => ({ row, events: [] }));
+
   // Normalize 0–127 to 0.0–1.0
   const basePos = ns.position / 127;
   const sampleLen = Math.max(0.01, ns.length / 127);
   const repeatCount = Math.floor((ns.repeats / 127) * 8) + 1; // 1–9 repeats
-  const skipAmount = (ns.skip / 127) * 0.5; // max 50% skip per cycle
+  const skipAmount = (ns.playback / 127) * 0.5; // max 50% skip per cycle
   const offsetFrac = ns.offset / 127;
   const swingFrac = (ns.swing / 127) * 0.1; // max ±10% swing
 

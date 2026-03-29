@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { effectiveBpm } from '../types/pedal';
 
 interface UseLoopClockReturn {
   /** 0.0–1.0 position within the current loop cycle */
@@ -13,7 +12,7 @@ interface UseLoopClockReturn {
   reset: () => void;
 }
 
-export function useLoopClock(tempoCoarse: number, tempoFine: number): UseLoopClockReturn {
+export function useLoopClock(loopDurationMs: number): UseLoopClockReturn {
   const [phase, setPhase] = useState(0);
   const [loopCount, setLoopCount] = useState(0);
   const [running, setRunning] = useState(false);
@@ -22,8 +21,6 @@ export function useLoopClock(tempoCoarse: number, tempoFine: number): UseLoopClo
   const rafRef = useRef<number>(0);
   const loopCountRef = useRef(0);
 
-  const bpm = effectiveBpm(tempoCoarse, tempoFine);
-  const loopDurationMs = (60 / bpm) * 1000;
   const loopDurationMsRef = useRef(loopDurationMs);
   loopDurationMsRef.current = loopDurationMs;
 
